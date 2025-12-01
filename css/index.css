@@ -1,0 +1,155 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.login-container {
+    background: #1e1e1e;
+    padding: 35px;
+    width: 320px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #dbb60e;
+    text-align: center;
+}
+.login-container h1 {
+    color: rgb(0, 0, 0); /* Dorado suave */
+    margin-bottom: 25px;
+
+    /* Efecto NEÓN */
+    text-shadow: 
+        0 0 5px  #e7c27d,
+        0 0 10px rgb(231, 194, 125),
+        0 0 20px rgb(231, 194, 125),
+        0 0 40px #FFD700,
+        0 0 80px #FFD700;
+}
+
+
+
+.login-container h2 {
+   color: rgb(0, 0, 0); /* Dorado suave */
+    margin-bottom: 25px;
+
+    /* Efecto NEÓN */
+    text-shadow: 
+        0 0 5px  rgb(231, 194, 125),
+        0 0 10px rgb(231, 194, 125),
+        0 0 20px rgb(231, 194, 125),
+        0 0 40px #FFD700,
+        0 0 80px #FFD700;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #2a2a2a;
+    color: white;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background: #e7c27d;
+    border: none;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login-container button:hover {
+    background: #f0ca17;
+}
+
+#error-msg {
+    margin-top: 15px;
+    color: #ff4e4e;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ------------------------------------
+   FONDO: Lluvia de emojis 🎵✨
+------------------------------------ */
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0b0b;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Contenedor general */
+.login-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px 50px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    backdrop-filter: blur(6px);
+    border: 1px solid #ffffff22;
+    z-index: 10;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    width: 80%;
+    padding: 20px;
+    margin-top: 20px;
+    background: #dbb60e;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #f1c40f;
+}
+
+/* ------------------------------------
+   LLUVIA DE EMOJIS 🎵✨
+------------------------------------ */
+
+.emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: caer 5s linear infinite;
+    opacity: 0.8;
+}
+
+/* Animación de caída */
+@keyframes caer {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}

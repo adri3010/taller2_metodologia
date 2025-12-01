@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tu Biblioteca - TONECU</title>
+  <link rel="stylesheet" href="/css/bibloteca.css">
+</head>
+<body>
+
+  <!-- ⭐ Botón Volver -->
+  <button class="back-home" onclick="window.location.href='/pages/inicio.html'">
+    ⬅ Volver al Inicio
+  </button>
+
+  <header class="topbar">
+   <center><h1>TONECU · Tu Biblioteca</h1></center> 
+  </header>
+
+  <main class="biblioteca-main">
+    <div class="cards">
+
+      <div class="card" onclick="abrirReproductor(0)">
+        <img src="/img/farruko1.jpg" alt="Portada 1">
+        <div class="card-info">
+          <h3>Hola Beba</h3>
+          <p>Farruko</p>
+        </div>
+        <button class="card-play">▶</button>
+      </div>
+
+      <div class="card" onclick="abrirReproductor(1)">
+        <img src="/img/j-balvin-feat-bad-bunny-5735.jpg" alt="Portada 2">
+        <div class="card-info">
+          <h3>La Canción</h3>
+          <p>J Balvin & Bad Bunny</p>
+        </div>
+        <button class="card-play">▶</button>
+      </div>
+
+      <div class="card" onclick="abrirReproductor(2)">
+        <img src="/img/luis fonsi.jpg" alt="Portada 3">
+        <div class="card-info">
+          <h3>Despacito</h3>
+          <p>Luis Fonsi</p>
+        </div>
+        <button class="card-play">▶</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

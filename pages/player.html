@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reproductor - TONECU</title>
+  <link rel="stylesheet" href="/css/bibloteca.css">
+</head>
+<body>
+  <div class="player-page">
+
+    <button class="back-btn" onclick="volverBiblioteca()">← Biblioteca</button>
+
+    <div class="player-visual">
+      <div class="cover-wrap">
+        <img id="coverImg" class="cover" src="/img/farruko1.jpg" alt="Portada">
+      </div>
+
+      <div class="song-meta">
+        <h2 id="title">Título</h2>
+        <p id="artist">Artista</p>
+      </div>
+
+      <input id="progress" type="range" min="0" max="100" value="0" class="progress">
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls-row">
+        <button id="shuffleBtn" class="icon-btn" title="Shuffle">🔀</button>
+        <button onclick="prevTrack()" class="icon-btn">⏮</button>
+        <button id="playBtn" onclick="togglePlay()" class="play-main">⏯</button>
+        <button onclick="nextTrack()" class="icon-btn">⏭</button>
+        <button id="repeatBtn" class="icon-btn" title="Repeat">🔁</button>
+      </div>
+
+      <div class="extra-row">
+        <button onclick="togglePlaylist()" class="icon-btn">📜 Playlist</button>
+      </div>
+
+    </div>
+
+    <aside id="playlistPanel" class="playlist-panel hidden">
+      <h3>Lista de Reproducción</h3>
+      <ul id="playlist"></ul>
+    </aside>
+
+  </div>
+
+  <!-- Elemento audio oculto; lo manejamos con JS -->
+  <audio id="audioEl"></audio>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

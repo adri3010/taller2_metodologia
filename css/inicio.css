@@ -1,0 +1,330 @@
+/* ============================= */
+/* RESET BASICO */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #0d0d0d;
+    color: white;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================= */
+/* SIDEBAR */
+/* ============================= */
+.sidebar {
+    width: 250px;
+    background: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar-header { text-align: center; }
+
+.banner-img {
+    width: 80%;
+    border-radius: 20px;
+}
+
+.menu { list-style: none; margin-top: 30px; }
+
+.menu li {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.menu li:hover,
+.menu li.active { background: #222; }
+
+.menu a { color: white; text-decoration: none; }
+
+.playlist-section { margin-top: 30px; }
+
+.playlist-section h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.add-playlist {
+    background: #333;
+    color: white;
+    border: none;
+    font-size: 22px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-playlist:hover { background: #444; }
+
+.playlist-list { list-style: none; margin-top: 10px; }
+
+.playlist-list li {
+    display: flex;
+    justify-content: space-between;
+    background: #1b1b1b;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.logout { margin-top: 30px; }
+
+.logout a {
+    text-decoration: none;
+    color: #bbb;
+}
+
+/* ============================= */
+/* CONTENIDO PRINCIPAL */
+/* ============================= */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    /* ✅ espacio para que la última canción no quede bajo el player */
+    padding-bottom: 120px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: #bbb;
+    margin-bottom: 20px;
+}
+
+/* ============================= */
+/* 🌟 CARRUSEL HORIZONTAL PREMIUM */
+/* ============================= */
+.carousel-container {
+    width: 100%;
+    max-width: 95%;
+    height: 260px;
+    margin: 0 auto 40px auto;
+    overflow: hidden;
+    position: relative;
+
+    background: #0f0f0f;
+    border-radius: 25px;
+
+    border: 2px solid rgba(255, 215, 0, 0.35);
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.35),
+        0 0 25px rgba(255, 215, 0, 0.25),
+        inset 0 0 20px rgba(255, 215, 0, 0.25),
+        inset 0 0 35px rgba(255, 215, 0, 0.15);
+}
+
+.carousel-track {
+    display: flex;
+    gap: 15px;
+    animation: slide 25s linear infinite;
+}
+
+.carousel-track.clone {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    display: flex;
+    gap: 15px;
+    animation: slide 25s linear infinite;
+}
+
+.carousel-track img {
+    width: 300px;
+    height: 220px;
+    border-radius: 18px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+@keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@media (max-width: 700px) {
+    .carousel-container { height: 200px; }
+    .carousel-track img { width: 240px; height: 180px; }
+}
+
+/* ============================= */
+/* LISTA DE CANCIONES */
+/* ============================= */
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+    /* ✅ pequeño margen para no pegarse al borde inferior */
+    margin-bottom: 10px;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    background: #181818;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #222;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.song-item:hover { background: #222; }
+
+.song-cover-mini {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.song-info { flex: 1; }
+
+.song-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.song-artist {
+    font-size: 14px;
+    color: #bbb;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.like-btn.liked { color: #FFD700; text-shadow: 0 0 8px #FFD700; }
+
+/* ============================= */
+/* REPRODUCTOR CORREGIDO */
+/* ============================= */
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-top: 2px solid #FFD700;
+    box-shadow: 0 0 15px #FFD700;
+    /* altura estimada del player: ~90px con padding; usada para el padding-bottom de .content */
+}
+
+.player-left, .player-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.song-cover {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+}
+
+.player-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.play-main {
+    background: #FFD700;
+    color: #000;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 15px #FFD700;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+}
+
+#progressBar { width: 300px; }
+#volumeControl { width: 80px; }
+
+/* ============================= */
+/* 🌀 CARRUSEL UNA IMAGEN A LA VEZ */
+/* ============================= */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    margin-bottom: 30px;
+
+    background-color: #000;
+    border: 2px solid #FFD700;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #aa9938, 0 0 20px #FFD700, 0 0 30px #FFD700;
+}
+
+.carousel img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.carousel img.active { opacity: 1; }
+
+@media (max-width: 600px) {
+    .carousel { height: 180px; }
+}
